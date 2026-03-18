@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Постоянные переписки</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Messenger</h1>
+        <p id="statusText">Войдите по имени, чтобы открыть постоянные диалоги.</p>
+      </header>
+
+      <section id="authSection" class="auth">
+        <input id="nameInput" type="text" maxlength="24" placeholder="Ваше имя" />
+        <button id="loginBtn">Войти</button>
+      </section>
+
+      <p id="errorText" class="error" hidden></p>
+
+      <section id="chatLayout" class="layout" hidden>
+        <aside class="sidebar">
+          <h2>Пользователи</h2>
+          <ul id="usersList" class="users"></ul>
+        </aside>
+
+        <section class="dialog">
+          <h2 id="dialogTitle">Выберите собеседника</h2>
+          <ul id="messages" class="messages"></ul>
+          <form id="messageForm" class="message-form">
+            <input id="messageInput" type="text" maxlength="400" placeholder="Введите сообщение" autocomplete="off" />
+            <button id="sendBtn" type="submit" disabled>Отправить</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
